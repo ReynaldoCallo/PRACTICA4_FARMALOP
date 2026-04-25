@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmalop</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+    <nav class="menu">
+        <h2 class="logo"><i class="fa-solid fa-prescription-bottle-medical"></i> Farmalop</h2>
+
+        <input type="checkbox" id="menu-toggle">
+        <label for="menu-toggle" class="menu-icon">
+            <i class="fa-solid fa-bars"></i>
+        </label>
+
+        <ul class="nav-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#galeria">Productos</a></li>
+            <li><a href="#contacto">Pedidos</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section id="inicio" class="banner">
+    <div class="banner-content">
+        <span class="eyebrow">Atenci&oacute;n farmac&eacute;utica confiable</span>
+        <h1>Farmalop</h1>
+        <p>Medicamentos, productos farmac&eacute;uticos y equipo m&eacute;dico con una presentaci&oacute;n moderna y lista para pedidos r&aacute;pidos.</p>
+        <div class="banner-actions">
+    <a href="#contacto" class="btn">Realizar pedido</a>
+            <a href="#galeria" class="btn btn-secondary">Ver productos</a>
+        </div>
+    </div>
+</section>
+
+<section id="servicios" class="section">
+    <h2>Nuestros Servicios</h2>
+    <p class="section-text">Soluciones pensadas para farmacias, centros de salud y clientes que necesitan una experiencia clara, segura y profesional.</p>
+    <div class="cards">
+        <div class="card">
+            <div class="card-image">
+                <img src="MEDICAMENTOS.jpg" alt="Medicamentos y productos farmac&eacute;uticos">
+            </div>
+            <h3>Medicamentos</h3>
+            <p>Venta de medicamentos certificados</p>
+        </div>
+        <div class="card">
+            <div class="card-image">
+                <img src="EQUIPO.jpg" alt="Equipo m&eacute;dico para atenci&oacute;n de salud">
+            </div>
+            <h3>Equipos M&eacute;dicos</h3>
+            <p>Equipos modernos y confiables</p>
+        </div>
+        <div class="card">
+            <i class="fa-solid fa-user-doctor"></i>
+            <h3>Asesoramiento</h3>
+            <p>Atenci&oacute;n farmac&eacute;utica especializada</p>
+        </div>
+    </div>
+</section>
+
+<section id="galeria" class="section">
+    <h2>Productos</h2>
+    <p class="section-text">Cat&aacute;logo visual con productos farmac&eacute;uticos, equipo m&eacute;dico e insumos de farmacia para una navegaci&oacute;n m&aacute;s atractiva.</p>
+    <div class="gallery">
+        <figure class="gallery-item">
+            <img src="medicamento.jpg" alt="Medicamentos y productos farmac&eacute;uticos">
+            <figcaption>Medicamentos y productos farmac&eacute;uticos</figcaption>
+        </figure>
+        <figure class="gallery-item">
+            <img src="Equipo-Medico-1.jpg" alt="Equipo m&eacute;dico para atenci&oacute;n de salud">
+            <figcaption>Equipo m&eacute;dico para atenci&oacute;n de salud</figcaption>
+        </figure>
+        <figure class="gallery-item">
+            <img src="higene.jpg" alt="Productos de farmacia y cuidado personal">
+            <figcaption>Productos de farmacia y cuidado personal</figcaption>
+        </figure>
+    </div>
+</section>
+
+<section id="contacto" class="section">
+    <h2>Realizar Pedido</h2>
+
+    <form id="formulario">
+        <input type="text" id="nombre" placeholder="Nombre completo" required>
+        <input type="email" id="correo" placeholder="Correo electr&oacute;nico" required>
+        <input type="text" id="direccion" placeholder="Direcci&oacute;n de entrega" required>
+        <textarea id="mensaje" placeholder="Producto solicitado" required></textarea>
+        <button type="submit">Enviar Pedido</button>
+    </form>
+
+    <div id="resultado"></div>
+</section>
+
+<footer>
+    <p>&copy; 2026 Farmalop | Sistema de pedidos online</p>
+</footer>
+
+<script>
+const form = document.getElementById("formulario");
+
+form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const nombre = document.getElementById("nombre").value;
+    const correo = document.getElementById("correo").value;
+    const direccion = document.getElementById("direccion").value;
+    const mensaje = document.getElementById("mensaje").value;
+    const resultado = document.getElementById("resultado");
+    const alerta = document.createElement("div");
+    const titulo = document.createElement("h3");
+    const datos = [
+        ["Nombre:", nombre],
+        ["Correo:", correo],
+        ["Direccion:", direccion],
+        ["Producto:", mensaje]
+    ];
+
+    alerta.className = "alerta";
+    titulo.textContent = "Pedido enviado correctamente";
+    alerta.appendChild(titulo);
+
+    datos.forEach(function([etiqueta, valor]) {
+        const parrafo = document.createElement("p");
+        const textoEtiqueta = document.createElement("b");
+
+        textoEtiqueta.textContent = etiqueta + " ";
+        parrafo.appendChild(textoEtiqueta);
+        parrafo.appendChild(document.createTextNode(valor));
+        alerta.appendChild(parrafo);
+    });
+
+    resultado.replaceChildren(alerta);
+    form.reset();
+});
+</script>
+
+</body>
+</html>
